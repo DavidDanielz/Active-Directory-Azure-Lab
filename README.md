@@ -26,7 +26,7 @@ Microsoft Azure | Windows Server | Active Directory | PowerShell | Group Policy
 **Status:** Complete and Fully Operational  
 **Business Use Case:** Centralized identity, authentication, and access management in a cloud hosted environment  
 
-I built this lab to practice the core Help Desk and Identity Management tasks I will perform daily, such as user provisioning, password resets, and account lockouts. It also demonstrates the foundational infrastructure and security skills required for an IAM Analyst role. The project showcases the deployment of a traditional on premises Active Directory Domain Services (AD DS) environment hosted entirely within Microsoft Azure Virtual Machines, simulating a real world enterprise identity infrastructure.
+I built this lab to practice core Help Desk tasks, such as creating users, resetting passwords, and unlocking accounts. The project showcases the deployment of a traditional on premises Active Directory Domain Services (AD DS) environment hosted entirely within Microsoft Azure Virtual Machines, simulating a real world enterprise identity infrastructure.
 
 The implementation includes provisioning Azure VMs, promoting a Windows Server to a domain controller, configuring domain services, validating authentication for client machines, and performing advanced administrative tasks such as PowerShell automation and Group Policy enforcement.
 
@@ -230,6 +230,8 @@ During the promotion, I selected "Add a new forest" and defined the root domain 
 **What I did:** Logged in using the domain administrator format (mydomain\userlab) to confirm the domain is active.
 
 **Result:** The AD DS role is installed, and the server is now a Domain Controller for the new forest.
+
+**Joined Client-1 to the domain:** Changed Client-1 from a workgroup to the domain, entered domain admin credentials, and restarted.
 
 ---
 
@@ -479,12 +481,12 @@ I re enabled the account and verified that login was restored. I also captured a
 
 ---
 
-Finally, I opened Event Viewer on Client-1 and reviewed the Security logs. Event ID 4625 recorded each failed logon with a bad password attempts. On DC-1, Event ID 4740 confirmed the account was locked out.
+Finally, I opened Event Viewer on Client-1 and reviewed the Security logs. Event ID 4625 recorded the failed logon attempts. On DC-1, Event ID 4740 confirmed the account was locked out.
 
 <img src="Images/Step 7/07-event-4625-lockout.png.png" width="100%" alt="Event 4625 Lockout">
 <br>
 
-**What I did:** Opened Event Viewer on Client-1 and found Event ID 4625, which explicitly logs the Account Lockout.
+**What I did:** Opened Event Viewer on Client-1 and found Event ID 4625, a failed logon, showing the account was locked out.
 
 ---
 
@@ -510,7 +512,7 @@ To ensure the environment is fully operational and secure, I performed the follo
 
 - Verified domain controller health and DNS functionality.
 - Confirmed successful user authentication by logging into the Client VM using a domain user account.
-- Validated the directory structure and domain trust.
+- Validated the directory structure and domain membership.
 - Ensured stable communication between the domain controller and client systems.
 - Tested Help Desk scenarios (password resets, account lockouts) and verified Group Policy enforcement on the client VM.
 
@@ -520,8 +522,8 @@ To ensure the environment is fully operational and secure, I performed the follo
 
 - **Help Desk Administration:** Managing user accounts, performing password resets, unlocking accounts, and documenting step by step resolutions.
 - **Troubleshooting & Auditing:** Using Event Viewer (Event ID 4625) to audit security logs, verify authentication, and diagnose account lockouts.
-- **Identity & Access Management (IAM):** Creating Organizational Units (OUs), managing user lifecycles, configuring Role Based Access Control (RBAC), and enforcing security policies.
-- **Group Policy Management:** Creating, linking, and enforcing GPOs to secure user environments.
+- **Identity & Access Management (IAM):** Creating Organizational Units (OUs), managing user lifecycles, managing security group membership, and enforcing security policies.
+- **Group Policy Management:** Configuring and testing an account lockout policy.
 - **Automation:** Using PowerShell to automate bulk user creation.
 - **Windows Server Administration:** Active Directory Domain Services (AD DS) installation and promotion.
 - **Cloud Infrastructure:** Azure Virtual Machine provisioning, networking, and DNS configuration.
