@@ -75,7 +75,7 @@ If you are short on time, here is what this project proves and where to find it.
 
 ## 🛠️ Hands-On Deployment: From Azure Setup to Active Directory
 
-### 1️⃣ Step 1: Provision Azure Virtual Machines
+## 1️⃣ Step 1: Provision Azure Virtual Machines
 
 **Goal:** Create the Domain Controller (DC) and Client VMs in Azure, ensuring they are on the same network so they can communicate.
 
@@ -193,7 +193,7 @@ Finally, I ran ipconfig on both machines to confirm the settings were applied co
 
 ---
 
-### 2️⃣ Step 2: Install Active Directory Domain Services (AD DS)
+## 2️⃣ Step 2: Install Active Directory Domain Services (AD DS)
 
 **Goal:** Install the AD DS role on the Windows Server VM and promote it to a Domain Controller creating a new forest.
 
@@ -235,7 +235,7 @@ During the promotion, I selected "Add a new forest" and defined the root domain 
 
 ---
 
-### 3️⃣ Step 3: Configure Organizational Units (OUs) and Admin User
+## 3️⃣ Step 3: Configure Organizational Units (OUs) and Admin User
 
 **Goal:** Create a structured directory (OUs) and a dedicated Domain Admin account.
 
@@ -284,7 +284,7 @@ I then created a _CLIENTS OU and moved the Client-1 computer object into it. Fin
 
 ---
 
-### 4️⃣ Step 4: Create Bulk Users via PowerShell
+## 4️⃣ Step 4: Create Bulk Users via PowerShell
 
 **Goal:** Automate user creation to simulate real world onboarding and save time.
 
@@ -317,7 +317,7 @@ I ran the script and watched the console output as the accounts were created in 
 
 ---
 
-### 5️⃣ Step 5: Remote Desktop and Client Authentication
+## 5️⃣ Step 5: Remote Desktop and Client Authentication
 
 **Goal:** Allow standard domain users to log into Client-1 via RDP and verify the login works.
 
@@ -371,7 +371,7 @@ I then logged into Client-1 as jane_admin to verify, and subsequently attempted 
 
 ---
 
-### 6️⃣ Step 6: Group Policy & Account Lockout
+## 6️⃣ Step 6: Group Policy & Account Lockout
 
 **Goal:** Implement a Group Policy to lock accounts after 5 failed login attempts then test it.
 
@@ -427,7 +427,7 @@ As a Help Desk task, I went back to DC-1, found the locked account in ADUC, and 
 
 ---
 
-### 7️⃣ Step 7: Disabling Accounts and Reviewing Event Logs
+## 7️⃣ Step 7: Disabling Accounts and Reviewing Event Logs
 
 **Goal:** Disable an account, test the login, re enable it, and review the security logs to prove the actions were recorded.
 
